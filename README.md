@@ -7,7 +7,7 @@ For your own GTA VI story save, from a PS5, an Xbox Series or a PC.</p>
 
 <h3 align="center"><a href="https://github.com/ImWeeabooTrash/DriveBay/releases/latest/download/DriveBay.exe">Download DriveBay.exe</a></h3>
 
-<p align="center">For Windows 10 and 11. One file, nothing to install.</p>
+<p align="center">For Windows 10 and 11. One file, nothing to install. <a href="#full-guide">Full guide</a></p>
 
 > **DriveBay is a modified version of Save Garage, not the official one.** NotHGM didn't make or check it and doesn't
 > support it, so please don't ask the Save Garage team for help with it.
@@ -16,25 +16,83 @@ For your own GTA VI story save, from a PS5, an Xbox Series or a PC.</p>
 
 ![The slider: 0% is front-wheel drive, 50% half and half, 100% rear-wheel drive](pictures/slider.jpg)
 
-## Start it
+## Full guide
 
-1. Download `DriveBay.exe` and double-click it.
+You need a PC with Windows 10 or 11. It doesn't run on a phone, a Mac or the console itself.
+
+**[1. Download](#1-download-it) · [2. Start](#2-start-it) · [3. Get your save](#3-get-your-save) ·
+[4. Set the drive](#4-set-the-drive) · [5. Send it back](#5-send-it-back) · [6. Play](#6-play)**
+
+### 1. Download it
+
+1. Click [**Download DriveBay.exe**](https://github.com/ImWeeabooTrash/DriveBay/releases/latest/download/DriveBay.exe). It's
+   the only file you need. (The green **Code** button is something else, that's the source code.)
+2. If your browser warns you, keep the file. In Edge: the three dots next to the file, **Keep**, **Show more**,
+   **Keep anyway**. In Chrome: the arrow next to the file, then **Keep**.
+
+### 2. Start it
+
+1. Open your Downloads folder and double-click `DriveBay.exe`. There is nothing to install.
 2. Windows may say "Windows protected your PC", because the file isn't signed. Click **More info**, then **Run anyway**.
 3. A small window opens. It sets everything up by itself (a few seconds, only the first time) and opens the page in your
    browser. Keep the small window open while you use the page.
+4. If Windows asks whether Python may use the network, allow it for **private networks**. A PS5 needs that to reach your PC.
 
 ![The small window: Open the page, Close DriveBay](pictures/window.png)
 
 Done for today? Close the small window.
 
-## Change a car
+### 3. Get your save
 
-1. Open your save. The page takes you through it step by step, the same way as Save Garage.
-2. Go to **Cars and garages** and turn on **Experimental**.
-3. Pick a parked car, open **Change this car**, then **Drive: front, all or rear**, and move the slider.
-4. Save your edits and send the save back.
-5. In the game, open the pause menu, then **Game**, then **Load Game**, and pick that save. **Continue** loads the autosave,
-   not your edit.
+**From a PS5**
+
+1. In the game, save to a manual slot: pause menu, **Game**, **Save**. Then close the game. The PS5 and the PC have to be in the
+   same home network.
+2. On the page choose **PS5**, click **Find my PS5**, then **Use this PS5**.
+3. Click **Sign in to GarlicSaves** and follow the page. GarlicSaves is the service that unlocks PS5 saves, and you need your
+   own account there. Only once.
+4. Click **Start pairing**. On the PS5 go to **Settings**, **System**, **System Software**, **Data Transfer** and pick
+   **DriveBay Pairing**. The PS5 then says it can't transfer data. That's normal, the pairing has already happened. Only once.
+5. Click **Download save**. When the page asks for it, press the power button on the PS5 for about one second and let go. The
+   PS5 restarts into transfer mode, and once more at the end.
+
+**From an Xbox Series X or S** (the slider isn't tested there yet)
+
+1. On the Xbox, save, close the game and wait until it has synced.
+2. On the PC, sign in to the Xbox app with the account you play on.
+3. On the page choose **Xbox Series X|S**, then **Check Xbox account**, **Use this account**, **Download saves** and
+   **Open editor**. The first time, the page offers to download a small key file. It's needed to read Xbox saves.
+
+**A save file that is already on your PC:** click **Open a save on this computer** on the first page.
+
+### 4. Set the drive
+
+1. Pick your save. Take a manual save, not the autosave, and open **Cars and garages**.
+2. Turn on **Experimental** at the top.
+3. Find your parked car, click **Change this car**, go to **Drive: front, all or rear** and move the knob.
+4. Click **Save edits to this save**.
+
+### 5. Send it back
+
+**To a PS5**
+
+1. Go to **Send back** and wait until the page says your save is ready. Don't delete anything on the PS5 before that.
+2. Now delete the old save on the PS5: **Settings**, **Saved Data and Game/App Settings**, **Saved Data (PS5)**, **Upload or
+   Delete from Console Storage**, **Delete**, **Grand Theft Auto VI**. The PS5 only takes your save back when the old one is gone.
+   Your original stays on your PC.
+3. Click **Send save to PS5**. On the PS5 open **Data Transfer** again, pick **DriveBay**, then **Start Transfer**. This time
+   leave the power button alone, even if the PS5 mentions it.
+
+**To an Xbox:** close the game on the Xbox and click **Send to Xbox**.
+
+### 6. Play
+
+1. In the game open the pause menu, then **Game**, then **Load Game**, and pick the save you changed. **Continue** loads the
+   autosave, not your edit.
+2. Look if your car is in its garage, and take it for a drive.
+
+**The save doesn't load?** On a PS5: click **Put the originals back** on the Send back step, delete the save on the PS5 again and
+send once more. On an Xbox: **Restore backup**.
 
 Keep a backup of your save, for example a copy in PS Plus cloud storage on a PS5.
 

@@ -8,7 +8,7 @@ Download `DriveBay.exe` below and double-click it. There is nothing to install. 
 - For saves from a PS5, an Xbox Series or a PC. Tested on a PC and a PS5 with one car, not on an Xbox yet
 - Everything else from Save Garage 1.68.0 is in it too, only the 3D views aren't (those are for official releases)
 
-[How to use it, help and questions](https://github.com/ImWeeabooTrash/DriveBay#readme)
+[**Full guide**, step by step from the download to the car in the game](https://github.com/ImWeeabooTrash/DriveBay#full-guide)
 
 Keep a backup of your save. In the game, use **Load Game**: Continue loads the autosave.
 
