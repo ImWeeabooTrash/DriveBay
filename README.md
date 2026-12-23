@@ -53,6 +53,10 @@ Keep a backup of your save, for example a copy in PS Plus cloud storage on a PS5
 - There is nothing between 0% and 50%, because no car in the game is set up like that (apart from one electric van).
 - Paint, looks and parts stay as they are, and you can always go back to the car's own drive.
 
+![A Sugoi on half and half: smoke from the front and the back wheels](pictures/half-and-half.jpg)
+
+*A Sugoi, normally front-wheel drive, on half and half. All four wheels spin.*
+
 ## What is tested
 
 | Where | Result |
