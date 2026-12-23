@@ -169,7 +169,7 @@ THE BARBER'S HAIRSTYLE ROW (1.59.0, jasonlook)
   a1d959d6, 02b84ee7, 334ba74a) has no hairstyle row at all; one
   player's three slots show the game taking the row out itself ('Welcome to Vice City': row and hair a6beb8f3 "Wavy
   Ponytail"; 'Girls' Trip': a187dec1 and no row). The newer working look saves (Vicki full body, Sexyy Red, Valentina,
-  Nicole twice) have none either. Only Save Garage's writes left a row beside other hair: the looks (an NPC's hair, or
+  Nicole twice) have none either. Only DriveBay's writes left a row beside other hair: the looks (an NPC's hair, or
   her own story style for the 76 generated looks that wear one) and the story styles of the Barber and Story
   hairstyles (barber.py STORY STYLES AND THE HAIRSTYLE ROW). The hair that "reverts to ponytail" is that row's style
   (a6beb8f3 in the early story), and the piercings are what came back with a hair change in 1.56.0 too (lookrepair.py
@@ -766,7 +766,7 @@ LOOK_PIECES = {
                                   'into the outfit Jason has on, in place of a necklace he wears there. His other '
                                   'clothes stay. Not tested on a PS5 yet.',
                           'rest': 'Only the chain: Kodak’s T-shirt, shorts, sneakers, watch and rings are pieces only '
-                                  'he wears, and Save Garage can’t check the game’s drawing data for them, so Jason '
+                                  'he wears, and DriveBay can’t check the game’s drawing data for them, so Jason '
                                   'keeps his own clothes. To change those with this look, use Wear it now with this '
                                   'look in the Outfit editor.'},
 }
@@ -780,7 +780,7 @@ RECIPE_PIECES = {
                           'label': 'Add Niko’s chain, watch and tank top from his Operation Savage Glory outfit',
                           'note': 'They go into the outfit Jason has on, the tank top in place of his T-shirt. Niko’s '
                                   'open shirt from that outfit can’t go on: the game fills in part of its drawing data '
-                                  'while it runs, so Save Garage can’t build it. Experimental, not tested on a PS5 yet.'},
+                                  'while it runs, so DriveBay can’t build it. Experimental, not tested on a PS5 yet.'},
 }
 PIECE_KITS = frozenset(k for d in list(LOOK_PIECES.values()) + list(RECIPE_PIECES.values()) for k, _ in d['kits'])
 # 1.66.0 (npcrender, EXPERIMENTAL, NOT console tested): NPC-only wardrobe pieces a player can wear now on the outfit they
@@ -816,7 +816,7 @@ NPC_WEAR_CURATED = frozenset({'c3eec7e4', '10591fb9', 'd59862c3',
 # reintroduced the render-cache bloat 1.67.0 fixed). npcwear can place an entry from either cache; it only ever fills an
 # empty slot, so it cannot corrupt a save.
 NPC_WEAR_KITS = NPC_WEAR_CURATED
-# 1.66.0 (eyecolour, EXPERIMENTAL, NOT console tested in Save Garage): the eye-colour kits the "change eye colour"
+# 1.66.0 (eyecolour, EXPERIMENTAL, NOT console tested in DriveBay): the eye-colour kits the "change eye colour"
 # feature (eyecolour.py) can swap a character's worn eye kit to. Eye colour is baked into the eye kit (its Drawable and
 # Albedo asset, not a tint), so changing colour means swapping the whole eye kit in the character's look records (the
 # head set, kit role 'eyes', state 44e21c90) and giving the new kit its 0xcabbe057 render-cache entry. The entries are
@@ -824,7 +824,7 @@ NPC_WEAR_KITS = NPC_WEAR_CURATED
 # against game-written saves; every eye kit builds (none carries the 3b7601de runtime field). Eye kits are body-specific
 # (the chain root is c850c527 for Lucia, e2a58b99 for Jason); eyecolour.py only offers a kit on its own character.
 # PS5-CONFIRMED BY THE COMMUNITY: swapping the worn eye kit and adding its render-cache entry changes the eye colour on a
-# retail PS5 (their test: Lucia's eye kit 854153b3 -> 56fa904d gave blue, green also worked). Save Garage's OWN write
+# retail PS5 (their test: Lucia's eye kit 854153b3 -> 56fa904d gave blue, green also worked). DriveBay's OWN write
 # path is not console tested yet (one console A/B remains), so eyecolour is gated Experimental. It can only ever place an
 # entry into an empty render-cache slot (holes only; it never moves or overwrites a save's own entries), so it cannot
 # corrupt a save. The generator reads this set so the entries are present in charlookscache.py.
@@ -934,7 +934,7 @@ _CM = {(d['who'], k.partition('/')[2]): d for k, d in getattr(CW, 'COMMUNITY', {
 LEGACY = {key: {k for g in GROUPS for k, _ in d[g] if k not in C.OWN[key[0]]} for key, d in _CM.items()
           if key not in COMMUNITY}
 # 1.60.0 (nikolook): looks written exactly as a recipe confirmed on a console holds them (module docstring, NIKO
-# BELLIC CONFIRMED ON PS5): {(who, id): the recipe's data module}. Its look kits by group, for the rest of Save Garage
+# BELLIC CONFIRMED ON PS5): {(who, id): the recipe's data module}. Its look kits by group, for the rest of DriveBay
 # (which look the save holds, what other looks take out, npcdress's look pieces and clothes): every kit of its lists
 # that isn't Jason's own, Niko's outfit as the outfit: cargo trousers 0e88fd75, sneakers c13e6c56, glasses 38c22bfa and
 # the body hair d770593c (bodyhairfull_mr1_000, an outfit piece in the game's data, as for the 29 other looks that
@@ -1678,7 +1678,7 @@ def shape_now(who, recs):
 # BODY SLIDERS reset (resetsliders-164, Discord svelchris999/s1lentvv/v1.ant "can i make lucia from bodybuilder back to
 # normal"): once the body is over-buffed players want the character's default body back. The save keeps no copy of the
 # body as it was before the first slider edit (the 'size'/restore copy a single apply hands back is the page's, not
-# written into the save), so there is no offline way to undo only Save Garage's slider edits back to the player's
+# written into the save), so there is no offline way to undo only DriveBay's slider edits back to the player's
 # original shape. Reset instead takes every body-slider control back to its base: it removes every kit on a slider
 # layer (SLIDER_LAYERS) from the look records, the body-shape kits the sliders don't offer (non-opt kits on a slider
 # layer) too, one control per layer. The build (layer 1e047664) and the body layers the sliders don't govern stay, so
@@ -2365,13 +2365,13 @@ def _cache_seq(entries, zone, after, src, gone=(), cache=None):
 
 # ---------------------------------------------------------------- EXPERIMENTAL first-zone redraw (vickiredraw2-164)
 # THE FIRST-ZONE REDRAW (OFF BY DEFAULT; module docstring, EXPERIMENTAL FIRST-ZONE REDRAW)
-# The game reads a look's hair colour and body shape from the FIRST render-cache zone (entries 0..11). Save Garage's
+# The game reads a look's hair colour and body shape from the FIRST render-cache zone (entries 0..11). DriveBay's
 # normal write never touches that zone: entries 0..11 are save-specific and partly game-owned (the leading entries a
 # genuinely game-drawn save holds, e.g. the confirmed Vicki save SARC0007's 7e57da41 / bc3515b9, are game-state the
 # game produced and cannot be reconstructed offline), so a fresh apply leaves the hair-colour entry 103632d5 past the
 # first zone and the game can draw black hair (todo_164/vickifix.md, vicki-dari.md). This flag is a SAFE, holes-only
 # experiment: for a confirmed look it may copy the look's own hair-colour and body/shape render-cache entries - the
-# EXACT bytes the confirmed game-drawn save holds in its first zone and Save Garage already produces for the look
+# EXACT bytes the confirmed game-drawn save holds in its first zone and DriveBay already produces for the look
 # (every entry below is in ALL_CACHE byte-for-byte equal to SARC0007's first-zone entry, verified in
 # tests/test_vickiredraw2_164.py) - into the EMPTY (hole) slots of the FIRST zone ONLY. HARD INVARIANTS (all proved by
 # that test): it NEVER overwrites a non-empty first-zone slot (it writes only where the slot is EMPTY_ENTRY, and
@@ -2947,7 +2947,7 @@ def hashes_out(who, kits, p, groups, worn=False):
 def slot_wearable(who, kit):
     """Whether a piece of a look's outfit is one a saved-outfit slot of the player keeps (1.60.0, npcslot, GitHub #312):
     a catalogue wardrobe item for this character (items.ITEMS layer 4 with its code: the clothes the player buys and
-    owns), one Save Garage can give (not items.OWNER_ONLY). Any other piece is the other character's own (its ped data
+    owns), one DriveBay can give (not items.OWNER_ONLY). Any other piece is the other character's own (its ped data
     only: research/npcreskin/01-decode.md "none (NPC-only)"); in a saved outfit such pieces haven't stayed on a player,
     and a PS5 player found the slot empty in the game (1.59.3, Jason's Finalchapter boss and guard outfits). The look
     itself (the swap, and a confirmed look's clothes in the outfit she wears) is a different write and does work."""
@@ -3158,7 +3158,7 @@ def read(b, lazy=False):
 
 def look_tattoos(who, recs):
     """The tattoos a look of another character put on the player (1.60.x, tattooclear; mzoe8466 on Discord, 12 Dec 2026:
-    after an NPC swap Lucia had the look's tattoo and nothing in Save Garage took it off): the kits of the 'tattoo' role
+    after an NPC swap Lucia had the look's tattoo and nothing in DriveBay took it off): the kits of the 'tattoo' role
     (ROLES: the looks' own tattoos, none of them a parlour or catalogue tattoo) in the character's look records that
     aren't the character's own (C.OWN), sorted. The Tattoos list and the Remove button never see them (tattoos.read
     lists the parlours' and the catalogue's tattoos and the rows at the tattoo slot); putting the own look back takes
@@ -3366,7 +3366,7 @@ def apply(b, choice):
             if bare:
                 log[-1]['noDrawing'] = bare
                 log[-1]['note'] = ('%s: %s went into the outfit %s wears without the game\'s drawing data for %s, because '
-                                   'Save Garage has none for %s. The game may not show %s.' % (
+                                   'DriveBay has none for %s. The game may not show %s.' % (
                                        label, ', '.join('0x%s' % k for k in bare), P.NAME[who],
                                        'it' if len(bare) == 1 else 'them', 'that hash' if len(bare) == 1 else 'those hashes',
                                        'it' if len(bare) == 1 else 'them'))

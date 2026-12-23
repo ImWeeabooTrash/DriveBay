@@ -17,7 +17,7 @@ The HTTP flow (per API_SPEC.md):
     X-Velocity-Name (+ X-Velocity-Sha256). Poll GET /v1/jobs/{id}/result until completed. GET
     /v1/jobs/{id}/outputs/save-tree is a ZIP of the decrypted files at the zip root (sce_sys, PS5IMAGE, vty.json,
     the save file). Those files are placed in out_dir/<image name>, and vty.json is also written as chives.json so
-    the rest of Save Garage can read the layout.
+    the rest of DriveBay can read the layout.
   encrypt(workspace_zip, account_id_hex, out_path) -> the sealed save-image bytes written to out_path:
     the given workspace zip is re-packed as a STORED zip (zipfile.ZIP_STORED, method 0, NOT deflated) with the save
     files at the zip root. POST /v1/jobs with options.account_id (16 hex). Attach, poll, GET
@@ -169,7 +169,7 @@ class VelocityCrypt:
     def __init__(self, base_url=DEFAULT_BASE_URL, *, version=None, opener=None, poll_every=POLL_EVERY,
                  poll_timeout=POLL_TIMEOUT, http_timeout=HTTP_TIMEOUT, on_note=None):
         self.base_url = base_url.rstrip('/')
-        self.user_agent = 'SaveGarage-Velocity/%s' % (version or 'test')
+        self.user_agent = 'SaveGarage-Velocity/%s (modified: DriveBay)' % (version or 'test')
         self._opener = opener or urllib.request.build_opener(_NoRedirect)
         self.poll_every = poll_every
         self.poll_timeout = poll_timeout
@@ -368,7 +368,7 @@ class VelocityCrypt:
     def _extract_tree(self, data, out_dir, image_path):
         """Extract the save-tree zip and return the save folder, with garlic.Garlic's guards.
 
-        Velocity packs the decrypted files at the zip root. Save Garage looks the folder up as
+        Velocity packs the decrypted files at the zip root. DriveBay looks the folder up as
         out_dir/<image name>, so the files are placed there. A zip that already has one top folder is
         accepted too. vty.json is copied to chives.json when that name is missing."""
         os.makedirs(_long(str(out_dir)), exist_ok=True)
@@ -442,7 +442,7 @@ class VelocityCrypt:
 
 
 def _folder_name(image_path):
-    """The folder name Save Garage uses for this save: the image file name."""
+    """The folder name DriveBay uses for this save: the image file name."""
     base = os.path.basename(str(image_path or '')).strip() or 'save'
     base = _NAME_BAD.sub('_', base)
     return 'save' if base in ('.', '..') else base
@@ -459,7 +459,7 @@ def _tree_root(extracted):
 
 
 def _ensure_chives_json(folder):
-    """Save Garage reads the image layout from chives.json. Current Velocity decrypts write vty.json."""
+    """DriveBay reads the image layout from chives.json. Current Velocity decrypts write vty.json."""
     chives = os.path.join(folder, 'chives.json')
     vty = os.path.join(folder, 'vty.json')
     if not os.path.isfile(chives) and os.path.isfile(vty):

@@ -4,17 +4,17 @@ Garage's own ways can give it to Lucia or Jason. Display data only: nothing here
 
 WHY (Discord, December 2026: "how do I add from hash code", thread 1580397408414605404; "how do I enter the outfit ids",
 1580392793191485610; "is there a hash code for the long straight NPC hair to use on Lucia?", 1580334021597069403)
-  Players find item codes in other tools, on GTA VI Explorer and in chats, and Save Garage took them in two places
+  Players find item codes in other tools, on GTA VI Explorer and in chats, and DriveBay took them in two places
   only, both hard to find and both meant for something else: "Equip item by hash" (equip.py, which puts a garment on)
   and the Outfit editor's "Add a piece by its code" (under Advanced options). Neither said what a code is, whose it
-  is, or whether the character has it. This looks the code up everywhere Save Garage knows items and says which of its
+  is, or whether the character has it. This looks the code up everywhere DriveBay knows items and says which of its
   existing ways adds it; the page then adds it that way, with that way's own checks. Nothing new is ever written.
 
 WHAT A CODE MAY BE
   * a hash: 8 hexadecimal digits, with or without 0x (0x0DB60FAF, 0db60faf); anything else is bad_code;
   * an internal name: the name the game hashes into the code (garment_s01_hatcowboy_mr1_001_001, groom_s01_...,
     garment_costumeanimal_mr1_004_003_006), hashed with joaat as the game does, lower case;
-  * a model name Save Garage lists a piece under (costumeanimal_mr1_004, hairlob_fr1_040_straight_l09): its first
+  * a model name DriveBay lists a piece under (costumeanimal_mr1_004, hairlob_fr1_040_straight_l09): its first
     piece, the others in 'others'.
 
 WHERE IT IS LOOKED UP, IN THIS ORDER, AND THE WAY ('route') THAT ADDS IT
@@ -30,12 +30,12 @@ WHERE IT IS LOOKED UP, IN THIS ORDER, AND THE WAY ('route') THAT ADDS IT
      'not_offered', with tryonpieces.NOT_SHOWN_NOTE as the reason (1.57.0).
   4. a piece that exists only inside the game's own outfits (items.ONLY_IN: the Mascot costume's suit and head, the
      Cartel Heist bodysuits) -> 'saved_outfit' (Saved outfits adds the game outfit that holds it, as the game writes
-     it; 'outfits' names them), else 'outfit' when no outfit Save Garage offers holds it.
-  5. a garment Save Garage only has a name for (garmentnames.LABELS: pieces of the game's outfits and looks) -> 'outfit'
+     it; 'outfits' names them), else 'outfit' when no outfit DriveBay offers holds it.
+  5. a garment DriveBay only has a name for (garmentnames.LABELS: pieces of the game's outfits and looks) -> 'outfit'
      (experimental, as 3).
-  6. a game hair style or colour no barber sells and Save Garage doesn't offer (hairdata) -> 'none', why
+  6. a game hair style or colour no barber sells and DriveBay doesn't offer (hairdata) -> 'none', why
      'hair_not_offered'.
-  7. an item of the game's item database Save Garage doesn't offer (gamewardrobeitems.NOT_OFFERED) -> 'none', why
+  7. an item of the game's item database DriveBay doesn't offer (gamewardrobeitems.NOT_OFFERED) -> 'none', why
      'not_offered', with the reason.
   8. 1.60.0 (npccodes, GitHub #312): a piece of another character's outfit (npcpieces.py: the outfits of the looks of
      NPC swap and of the story cast) -> 'npc', with 'npc' (npcpieces.info: the piece, its wearers, its body, whether a
@@ -131,7 +131,7 @@ def _outfits(h):
 
 
 def _models():
-    """model or drawable name -> [ids] for the pieces Save Garage lists by model: the try-on pieces, other characters'
+    """model or drawable name -> [ids] for the pieces DriveBay lists by model: the try-on pieces, other characters'
     hair, and the garment families."""
     out = {}
     for p in tryonpieces.PIECES:
@@ -178,7 +178,7 @@ def _slot_name(slot):
 
 
 def describe(h, code=None, via='hash', internal=None):
-    """What Save Garage knows of the id h (int), as the module docstring says."""
+    """What DriveBay knows of the id h (int), as the module docstring says."""
     x = '%08x' % h
     r = _base(x, code if code is not None else '0x' + x, via, internal)
     shown = gamenames.text(h) or garmentnames.label(h)                 # the game's own name first
@@ -245,8 +245,8 @@ def describe(h, code=None, via='hash', internal=None):
 
 
 def lookup(code):
-    """What a code is and how Save Garage can add it (see the module docstring); bad_code when it is neither a hash nor
-    a name. A name whose hash Save Garage doesn't know is tried as a model name before it is called unknown."""
+    """What a code is and how DriveBay can add it (see the module docstring); bad_code when it is neither a hash nor
+    a name. A name whose hash DriveBay doesn't know is tried as a model name before it is called unknown."""
     h, n = parse(code)
     r = describe(h, code.strip(), 'name' if n else 'hash', n)
     if n and not r['known'] and n in MODELS:

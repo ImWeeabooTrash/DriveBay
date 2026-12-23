@@ -9,8 +9,8 @@ LABELS: item hash -> [words, style, colour, variant, src]. words: the name; styl
   the internal name (int, or null where there are none). src, the first of these that has a name:
     game     the game's text: itemcatalog 't', or the game's item database (gamenames.py), the variant in brackets
     model    the game's name of the item's garment model, shared by every shop item of that model (1.52.0)
-    colour   Save Garage's words for the garment and the game's name of its colour in brackets (1.52.0)
-    described Save Garage's description of an item the game names nowhere (1.52.0)
+    colour   DriveBay's words for the garment and the game's name of its colour in brackets (1.52.0)
+    described DriveBay's description of an item the game names nowhere (1.52.0)
     drawn    a piece of Lucia's or Jason's own story outfits in the game's data that nothing else names: the words for
              its garment model's type and the model's number (1.52.0)
     tested   a garments.EVIDENCE label (seen on a PS5, or proven twice)
@@ -5797,7 +5797,7 @@ LABELS.setdefault("a5431c7e", ["Raymond's Chain", None, None, None, "game"])
 # tools/gen_npcclothes.py. None is in the game's item database or the shops, and none has a 3D model on the asset host
 # (not in savegarage.dev/assets3d/manifest.json: checked by drawable_hash and item_id), so none renders; they are
 # named here so a save that holds one (an NPC swap) reads with a readable name instead of a bare hash, and the catalogue
-# can list them by name. Save Garage's own words (the game names them nowhere), src 'described'; no em or en dashes.
+# can list them by name. DriveBay's own words (the game names them nowhere), src 'described'; no em or en dashes.
 # These are NPC-only display names kept in English (NPC_ENGLISH_ONLY below), like the other characters' try-on pieces,
 # so the garment-name translations table does not require a per-language name for them (the page shows the English name
 # where a language has none). The five "Full short twists" are five distinct kit hashes the game gives no separate

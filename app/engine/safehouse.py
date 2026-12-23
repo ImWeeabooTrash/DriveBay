@@ -1,5 +1,5 @@
 # Save Garage - Copyright (C) 2026 NotHGM - GNU GPL v3 with the additional terms in NOTICE; see LICENSE.
-"""Restore Jason's Key Lento house as a functional owned safehouse after Chapter 1 (Save Garage feature module, engine
+"""Restore Jason's Key Lento house as a functional owned safehouse after Chapter 1 (DriveBay feature module, engine
 only; GitHub #499, heavily requested on Discord). EXPERIMENTAL, not tested on a console here.
 
 WHAT THE STORY DOES
@@ -8,14 +8,14 @@ WHAT THE STORY DOES
   no shower there, and the game's real-estate systems treat it as gone.
 
 WHAT THIS RESTORES (and how it was worked out)
-  The technique (confirmed from a third-party GPL tool that credits Save Garage, and from Save Garage's own decrypted
+  The technique (confirmed from a third-party GPL tool that credits DriveBay, and from DriveBay's own decrypted
   saves on the development machine) makes the save look like a Chapter 1 save FOR THAT HOUSE. Comparing the owner's
   clean game-written Chapter 1 saves (house owned, estate on) with post-Chapter-1 / burnt saves, exactly two things
   differ for this house, and only those two are changed here:
 
   1. OWNERSHIP. A Chapter 1 save owns property 0x85e736e9 "Jason's safehouse" (garagedata.PROPERTIES) with its parking
      container 0x29a5f3a0 (slot 0xbbaa729f) and garage 0xb614395b, exactly as that row describes. This is added with
-     Save Garage's existing property-give machinery (garage.apply, properties.give with giveStory, the per-item confirm
+     DriveBay's existing property-give machinery (garage.apply, properties.give with giveStory, the per-item confirm
      for a story safehouse out of order, under "experimental"): the property, its ambient-parking container and its
      garage_0N at the GUID offsets every save that has the property shows, no propertiesowned bump and no Vice City Real
      Estate ledger entry (a story safehouse is counted and sold by neither), which is what a Chapter 1 save holds. The

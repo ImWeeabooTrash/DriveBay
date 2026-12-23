@@ -81,7 +81,7 @@ export function statusCounts(outfit, check) {
 // 1.64.0 (xboxwarn): the Xbox game drops a whole outfit on load when it holds an experimental / non-wardrobe piece
 // (the pieces statusCounts takes as 'experimental': a try-on piece made for someone else, or one allowed through an
 // experimental switch), while a PS5 keeps the same pieces (GitHub #500, #492, #498, #491; reported many times, each
-// time read as a Save Garage bug). It isn't: the pieces are written right, the Xbox build rejects them when it loads.
+// time read as a DriveBay bug). It isn't: the pieces are written right, the Xbox build rejects them when it loads.
 // So this is advisory only, never a block, and the write is unchanged. Shown in the Write sheet only when the save is
 // for an Xbox (host.platform() === 'xbox': opened as an Xbox save, or the Xbox cloud console chosen) AND the outfit has
 // such a piece, so a plain wardrobe outfit, and every PS5 save, never see it. `counts`: statusCounts as an object.
@@ -462,7 +462,7 @@ async function openWrite(ctx) {
   const shellOf = (title, body, acts) => `<div class="wdx-dlg-box"><h2 id="wdx-write-h" tabindex="-1">${title}</h2>${body}<div class="wdx-dlg-acts">${acts}</div></div>`;
   if (host.demo) {
     dlg.innerHTML = shellOf('Writing needs the Save Garage app', `<p>The demo can’t change a save. Everything else works here: dress Lucia and Jason, share the look as a code and take photos.</p>`,
-      `<a class="btn primary" href="/download">${icon('download')}<span>Download Save Garage</span></a><button type="button" class="btn" data-wdx-dlg-close>Keep exploring</button>`);
+      `<a class="btn primary" href="/download">${icon('download')}<span>Download DriveBay</span></a><button type="button" class="btn" data-wdx-dlg-close>Keep exploring</button>`);
   } else if (!host.file?.()) {
     dlg.innerHTML = shellOf('Open a save first', '<p>Pick one of your saves, then come back here to put this outfit into one of its outfit slots.</p>', close);
   } else if (!o.pieces.length) {
@@ -783,7 +783,7 @@ const FACE_NOTE = 'Point at a face, tap it or move to it with Tab to see it bigg
 // the host's 'aka' (Freddie Gibbs)
 const CHARS_PAGE = 24;
 const fold = v => String(v || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
-// 1.67.0 (safeitems): see ui/app.js. Typing the game's internal model name finds a look even when Save Garage holds
+// 1.67.0 (safeitems): see ui/app.js. Typing the game's internal model name finds a look even when DriveBay holds
 // only the model's hash (a "ped_<hash>" look): the typed word is hashed (joaat) the same way, through the same
 // SGNpcFaces.key the face pictures use, and matched against that hash. The name and hash still match as plain text.
 const chModelKey = v => (globalThis.SGNpcFaces ? globalThis.SGNpcFaces.key(v) : '');

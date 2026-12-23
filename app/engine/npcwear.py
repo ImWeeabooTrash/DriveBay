@@ -8,7 +8,7 @@ THE GAP THIS FILLS
   player who adds the Chrome Hearts pants gets nothing in game.
 
 WHAT THIS DOES
-  For a short, curated list of NPC pieces whose render-cache entry Save Garage can build offline from the game's own
+  For a short, curated list of NPC pieces whose render-cache entry DriveBay can build offline from the game's own
   wardrobe records (charlooks.NPC_WEAR_KITS -> tools/gen_charlookscache.py -> charlookscache.py -> charlooks.ALL_CACHE),
   this writes the piece into the outfit the character HAS ON (the active worn record 0x9d26590d) and places that piece's
   render-cache entry into the save's render cache, so the game has both the worn kit and its drawing data. Only pieces in
@@ -28,7 +28,7 @@ THE HARD SAFETY LINE (it can never corrupt a save or write a bad state)
     same edit applied again must change nothing. Any mismatch raises FeatureError('verify_failed') and nothing is saved.
 
 WHAT IS STILL EXPERIMENTAL (why it is flagged and off by default)
-  Whether the game actually DRAWS a worn NPC garment from a cache entry Save Garage placed is not proven here: no save on
+  Whether the game actually DRAWS a worn NPC garment from a cache entry DriveBay placed is not proven here: no save on
   hand holds these pieces to match byte for byte (unlike the confirmed Vicki look, which the NPC-swap preset already
   renders), and the second-zone-hole placement for a lone added garment is not console verified. The remaining gate is
   one console A/B per piece (write it, load on a PS5/Xbox, see if it shows). Until then this is Experimental, like the

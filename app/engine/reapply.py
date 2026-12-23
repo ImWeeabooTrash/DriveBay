@@ -1,9 +1,9 @@
 # Save Garage - Copyright (C) 2026 NotHGM - GNU GPL v3 with the additional terms in NOTICE; see LICENSE.
 """Apply again: the Completion lines a save already reads as done where the same pick would still change the save
-(Save Garage feature module, GET /api/completion/reapply). Nothing here writes a save.
+(DriveBay feature module, GET /api/completion/reapply). Nothing here writes a save.
 
 WHY
-  A save completed by an older Save Garage misses what later versions write for the same pick: the hoop map categories
+  A save completed by an older DriveBay misses what later versions write for the same pick: the hoop map categories
   (pull request #96), the activity menu unlocks (#97) and the stunt county counters (#101), for example. The line's
   counter already reads full, so the page showed it as Done, with nothing to click to write the rest.
 
@@ -24,7 +24,7 @@ HOW IT DECIDES
   and the counter pick never wrote (issue #117). The shooting ranges' 'full' (a verified line) writes each course's
   own medals in every range pool the game has made (SHOOTING RANGE RECORDS), so a save played on since, with more
   pools, is offered it again. Since 1.60.0 (GitHub #366) the same write also unlocks the range cheats whose medal
-  counter reads 25 or more (activities2.py RANGE CHEATS), so a save Save Garage took to gold before, with the medals
+  counter reads 25 or more (activities2.py RANGE CHEATS), so a save DriveBay took to gold before, with the medals
   but without Max Ammo, Infinite Ammo or No Reload, is offered it again too.
 
   Bret's target decks (an experiment, at its one level, the counter, with unverified_ok as the page sends it): Save
@@ -34,7 +34,7 @@ HOW IT DECIDES
   completed itself, with both counters at 15, is not.
 
   The shooting range rewards (1.57.0, rangerewards.py, an experiment; Discord "Firing Range", sviviid): a save whose
-  42 courses read gold but which never got the range rewards (Save Garage's gold, with no challenge started at each
+  42 courses read gold but which never got the range rewards (DriveBay's gold, with no challenge started at each
   range in the game since) is offered them under the key 'rangeRewards', part 'rangeRewards', with the pick the page
   sends ({'experimental': True, 'give': 'all'}). It is not a checklist line (the rewards count for none), so it is
   checked once after the lines. A save the game completed itself already holds them and is not offered.

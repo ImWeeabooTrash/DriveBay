@@ -1,5 +1,5 @@
 # Save Garage - Copyright (C) 2026 NotHGM - GNU GPL v3 with the additional terms in NOTICE; see LICENSE.
-"""3D models (Save Garage feature module; GET /api/models3d). READ ONLY as far as saves go: nothing here reads or writes
+"""3D models (DriveBay feature module; GET /api/models3d). READ ONLY as far as saves go: nothing here reads or writes
 a save, and nothing here fetches anything.
 
 ONE SOURCE: Save Garage's own 3D models, exported from the game's files (the web3d export, manifest format
@@ -21,7 +21,7 @@ why, so the page can say it if savegarage.dev refuses the files.
 check_glb is the rule the page's viewer (ui/viewer3d.js checkGlb) applies to every file before it parses it, kept here
 for the tests and tools: a glTF 2.0 binary whose buffers and images are all inside the file (no URI, so nothing else is
 loaded from anywhere), with no extension that needs a decoder (Draco, meshopt, Basis), except EXT_meshopt_compression,
-which the Save Garage assets use: the page bundles meshoptimizer's plain-JavaScript reference decoder
+which the DriveBay assets use: the page bundles meshoptimizer's plain-JavaScript reference decoder
 (ui/vendor/meshoptimizer, MIT; no WebAssembly, so the CSP needs no 'wasm-unsafe-eval').
 """
 import json
@@ -48,7 +48,7 @@ DECODED = frozenset({'EXT_meshopt_compression'})   # the one decoder the page bu
 
 
 class Bad(ValueError):
-    """A model file Save Garage doesn't show."""
+    """A model file DriveBay doesn't show."""
 
 
 def settings(cfg):
@@ -106,7 +106,7 @@ LOCAL_BASE = re.compile(r'^http://[A-Za-z0-9.-]{1,253}(?::[0-9]{2,5})?/assets3d-
 
 
 def index(cfg, grant=None, local_base=None):
-    """GET /api/models3d: where the Save Garage 3D models are ('' when off), and (when on) where each character's
+    """GET /api/models3d: where the DriveBay 3D models are ('' when off), and (when on) where each character's
     wardrobe manifest is under that address. grant (assetgrant.Grants.get, for the default address only): with one,
     the address is under it and 'gate' is {'state': 'ok', 'expires', 'renewAt'} (the page asks again after renewAt);
     without, the plain address and 'gate' {'state': why}. None: no grant asked (another address, or the grant off).
@@ -130,11 +130,11 @@ def index(cfg, grant=None, local_base=None):
         assets['wardrobe'] = dict(WARDROBE)
         assets['npc'] = NPC
     return {'feature': FEATURE, 'assets': assets,
-            'source': 'Save Garage 3D models, exported from the game files, hosted at savegarage.dev'}
+            'source': 'DriveBay 3D models, exported from the game files, hosted at savegarage.dev'}
 
 
 def check_glb(data, meshopt=True):
-    """Whether bytes are a self-contained glTF 2.0 binary the page may show (meshopt: a Save Garage assets file, whose
+    """Whether bytes are a self-contained glTF 2.0 binary the page may show (meshopt: a DriveBay assets file, whose
     EXT_meshopt_compression the page decodes); Bad if not."""
     def bad(why):
         raise Bad(why)
@@ -177,7 +177,7 @@ def page_csp(html, cfg):
     page's import map by its hash; no other inline script, no eval, no WebAssembly. Connections: this server and blob:
     (the viewer reads a model's own pictures as blobs), discord.com (discord-invite.js checks whether the Discord vanity
     invite is alive, so the Join Discord links can fail over to the older invite; nothing about the player or their save
-    is sent), plus the Save Garage assets origin while 3D is on. Styles allow inline style attributes (the page sets a
+    is sent), plus the DriveBay assets origin while 3D is on. Styles allow inline style attributes (the page sets a
     few); pictures may be data: or blob: URLs, or the assets origin's (the 3D editor's garment pictures). No workers,
     plugins, frames or other base."""
     import base64

@@ -7,7 +7,7 @@ record (7e56d644), after the spec at 16. garage.py reads that word as the model.
 - Data: the game's configurations (51019114, 3,879 of them) hold the same three things as a record: a spec (7204a391), a
   handling (fb1f80ff, joaat('handling')) and part words (e89b8540). The handling always names a record of the handling
   table, and in 3,723 of them it is the model's own, whose id is the model's hash.
-- Save: in all 59 game-written records Save Garage holds (garagedata.DONORS and EDITION_CARS) the word is the handling of one
+- Save: in all 59 game-written records DriveBay holds (garagedata.DONORS and EDITION_CARS) the word is the handling of one
   of that car's own configurations. In 58 that is also the model's hash. The GTA+ Elegy's is 88093e1b, the handling of its
   configuration cbdec502, and no model of the game has that hash; its spec is the '90 Elegy's.
 - PS5: the word before it, the spec, is honoured when nothing else is changed, and stays through a restart and a
@@ -15,7 +15,7 @@ record (7e56d644), after the spec at 16. garage.py reads that word as the model.
 - PC (the game's Xbox Series build, run with VODKA, 22 Dec 2026): a Sugoi written with its rally version's handling (5b653ef6)
   stood in its garage and drove out, and brake and throttle together spun its front and its back wheels, which its own
   front-wheel drive can't. The autosave the game wrote after that holds the word as it was written.
-- PS5 (system software 14.42, 22 Dec 2026): the same edit on a Sugoi that Save Garage had added. In the manual save and the
+- PS5 (system software 14.42, 22 Dec 2026): the same edit on a Sugoi that DriveBay had added. In the manual save and the
   autosave the game wrote after loading it, the car is parked in another garage, has a repair cost and a part list the game
   wrote new, and the word is still 5b653ef6.
 - Not tested: an Xbox, and another model's handling on a car (no game-written save shows one).

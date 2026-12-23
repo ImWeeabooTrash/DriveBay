@@ -1,5 +1,5 @@
 # Save Garage - Copyright (C) 2026 NotHGM - GNU GPL v3 with the additional terms in NOTICE; see LICENSE.
-"""The story's missions, chapter by chapter, and which of them a save has done (Save Garage feature module, read only:
+"""The story's missions, chapter by chapter, and which of them a save has done (DriveBay feature module, read only:
 the Missions tab; nothing here changes a save).
 
 WHAT A MISSION IS HERE
@@ -17,7 +17,7 @@ WHAT A MISSION IS HERE
 
 TITLES (never made up)
   The game's American text where it has the title (the key is joaat(mission id): mtl_cont -> f7fabd00 "Afternoon
-  Delight"), else the title Save Garage already shows from the game's own stats screens (gamelabels.OWNER_LABELS, the
+  Delight"), else the title DriveBay already shows from the game's own stats screens (gamelabels.OWNER_LABELS, the
   same owner hash). No mission title here comes from anywhere else. They stay in English on every page language: of
   the game's other languages only Simplified Chinese's main text table decodes with the extraction tool (vicerpf
   0.2.1), so a translated list would mix languages.

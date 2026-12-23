@@ -1,5 +1,5 @@
 # Save Garage - Copyright (C) 2026 NotHGM - GNU GPL v3 with the additional terms in NOTICE; see LICENSE.
-"""Collectibles of the 100% checklist, second pass: the two keyed tables of section e4fcc5fa (Save Garage feature module).
+"""Collectibles of the 100% checklist, second pass: the two keyed tables of section e4fcc5fa (DriveBay feature module).
 
 Same interface as collectibles.py (read(b) -> dict, apply(b, choice) -> (bytes, log)); research_notes/
 checklist-collectibles2.md has the evidence in full and the PS5 test plan.
@@ -316,7 +316,7 @@ KENTON'S MISSIONS (1.60.0; Discord thread 1581335750933348522, .trepidation: "So
   (pct32(min(n, 5), 5)). Treasures the player brought back keep their own times. Tested in the game by a player on
   an Xbox (GitHub #215, Lozz1e): after the undo the Island Dreams treasure scan worked again. Not tested on a PS5 yet.
 
-BOOKS AND COMICS (1.60.0; Discord, red.john666: Save Garage gave 25 of 30)
+BOOKS AND COMICS (1.60.0; Discord, red.john666: DriveBay gave 25 of 30)
   The line counts 34 (11 magazines, 12 books, 4 comics, 7 book swaps), 30 needed; up to 1.59 only 19 keys were
   identified (11 + bddb04f2 + 7 book swaps), so a save got 30 only with the player's own finds. Every unnamed unique key
   the game writes found with timestamp 1, the magazine shape, in the game-written saves on the development machine is
@@ -354,7 +354,7 @@ THE SCAN FAMILY AND THE MISSIONS (1.52.0; Discord, aliamin2006, Save Garage 1.50
       this Kit Car', with location texts he never sent (Shoeless Keys), so the script took the swept keys for shells.
   So the unnamed keys (category unidentified; aliases playlists and flamingoplaylists) have the same gate. His save
   also shows the game marks a collected Wyman car (1, 5): wymantransgressorvehicle was (1, 5) with the Transgressor
-  paid for and collected, and Save Garage never writes those keys, so the gate's second condition is what the game
+  paid for and collected, and DriveBay never writes those keys, so the gate's second condition is what the game
   writes. Still no repair: the chain had moved on (the Riata 'wrapped') on the swept keys, and where the script keeps
   that stage is not located, so putting the keys back to (0, 0) alone would not give a state any game-written save
   holds.

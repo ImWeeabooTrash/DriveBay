@@ -1,7 +1,7 @@
 // Save Garage - Copyright (C) 2026 NotHGM - GNU GPL v3 with the additional terms in NOTICE; see LICENSE.
 'use strict';
 // QR codes for addresses meant for another device (GitHub #608): the GarlicSaves sign-in link and, when the editor
-// listens on the network, its own address. Written for Save Garage, no library and no network: the code is drawn from
+// listens on the network, its own address. Written for DriveBay, no library and no network: the code is drawn from
 // the text the page already has, as inline SVG (no change to the page's Content-Security-Policy).
 //
 // What it makes (ISO/IEC 18004): byte mode (UTF-8), error correction level M (about 15% of the code can be damaged or

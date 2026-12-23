@@ -6,7 +6,7 @@ savegarage.dev's relay for a grant (POST /relay/grant), signed with the release'
 (relayworker.sign over b'sg-assets-grant-v1' and the time), and the page then reads the models under
 https://savegarage.dev/assets3d/g/<grant>/. The grant is the same for every official copy in a time window (a day), so
 Cloudflare keeps one copy of each file for all of them; it says nothing about the player, the computer or a save, and
-the request carries nothing but the signature, its time and Save Garage's version.
+the request carries nothing but the signature, its time and DriveBay's version.
 
 A build with no relay token (from source, a fork) asks nothing and gets no grant; neither does one whose ask failed.
 Then the page uses the address without a grant, which works while savegarage.dev lets such reads through (its "grace"

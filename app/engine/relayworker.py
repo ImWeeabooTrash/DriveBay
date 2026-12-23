@@ -1,5 +1,5 @@
 # Save Garage - Copyright (C) 2026 NotHGM - GNU GPL v3 with the additional terms in NOTICE; see LICENSE.
-"""Save Garage's official key relay: a stand-in for GarlicSaves' transfer-key service when it is overloaded, hosted at
+"""DriveBay's official key relay: a stand-in for GarlicSaves' transfer-key service when it is overloaded, hosted at
 savegarage.dev and backed by a worker console the maintainer runs. Keys only: a request carries the two 16-byte
 handshake values the Data Transfer session made and nothing else, and the answer is the 40-byte key material. No save,
 account ID or sign-in ever goes to it, so it is a drop-in for Garlic.derive alone, used by OracleRelay as a failover.
@@ -65,7 +65,7 @@ def _signer(token, signer):
 
 class KeyServiceUnavailable(garlic.Unavailable):
     """HTTP 5xx from the key relay (/relay/keys): its worker is down or busy (503), or the web server in front of it
-    answered with its own error (FRONT_STATUSES). An Unavailable, so the next key service is asked; named as Save Garage's
+    answered with its own error (FRONT_STATUSES). An Unavailable, so the next key service is asked; named as DriveBay's
     key service, never as GarlicSaves."""
 
     def __init__(self, status):
@@ -339,7 +339,7 @@ class RelayCrypto:
     # 1.62.0 (backoff-162, see garlic.Backoff): before each save is sent, the service's status is asked (place); while it
     # shows no free place nothing is sent, and it is asked again after BUSY_EVERY seconds, then twice that each time, up
     # to BUSY_EVERY_MAX, each gap stretched by up to JITTER of itself. A busy answer to a save that was sent (a status
-    # that can't be read, or another copy of Save Garage was quicker) waits its Retry-After, or the backoff's gap when
+    # that can't be read, or another copy of DriveBay was quicker) waits its Retry-After, or the backoff's gap when
     # that is longer. A Retry-After of up to BUSY_WAIT seconds is waited out within the request (it was 60, and a longer
     # one ended the try at once); a longer one ends this try, and FailoverGarlic's free wait waits it out in full.
     BUSY_WAIT = 600                 # the longest Retry-After waited out within one request
@@ -627,7 +627,7 @@ class RelayCrypto:
         if status == 401:                       # the request's time was outside the relay's window: this computer's clock
             return clock_error(date)
         if status == 403:                       # the token: a build from source, or a release older than the previous one
-            return BackupRefused("backup service: it doesn't take requests from this copy of Save Garage, which isn't an "
+            return BackupRefused("backup service: it doesn't take requests from this copy of DriveBay, which isn't an "
                                  'official release or is too old (HTTP 403)')
         return BackupError('backup service: refused the request (HTTP %d%s)' % (status, ', ' + code if code else ''))
 

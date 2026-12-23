@@ -1,4 +1,4 @@
-// Save Garage - GNU GPL v3 with the additional terms in NOTICE; see LICENSE.
+// DriveBay - GNU GPL v3 with the additional terms in NOTICE; see LICENSE.
 import * as THREE from 'three';
 import * as hair from './wardrobe/viewer-hair.js';
 import * as look from './wardrobe/viewer-look.js';

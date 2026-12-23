@@ -1,5 +1,5 @@
 // Save Garage - Copyright (C) 2026 NotHGM - GNU GPL v3 with the additional terms in NOTICE; see LICENSE.
-// The guns in 3D (1.57.0): what to load for a gun of the Save Garage 3D assets with the parts fitted to it, read from
+// The guns in 3D (1.57.0): what to load for a gun of the DriveBay 3D assets with the parts fitted to it, read from
 // the "weapons" section of their manifest.json (format "save-garage-weapons/1", made by the web3d export from the
 // game's own weapon family files). No three.js here: app.js reads the section with readWeapons() and hands build()'s
 // answer to the Viewer (viewer3d.js setPieces), which loads the files.

@@ -7,7 +7,7 @@ from datetime import datetime, timezone
 from pathlib import Path
 import curlshim
 import winpath
-# With SAVEGARAGE_HTTP=python (Save Garage for Android and for iPhone, which have no curl to run) curl's command lines
+# With SAVEGARAGE_HTTP=python (DriveBay for Android and for iPhone, which have no curl to run) curl's command lines
 # below are answered in this process by engine/curlshim.py, with the same output and exit codes; anywhere else this is
 # the subprocess module itself.
 subprocess = curlshim.subprocess_for_curl()
@@ -33,13 +33,13 @@ RATE_WINDOW = 60
 # for worker keys), a sign-in must be made to carry one and a request without one must be treated as needing a new
 # sign-in; today a key with no stored installation id still works exactly as before.
 INSTALL_HEADER = 'X-Installation-Id'
-# 1.59.4: names Save Garage on every request to GarlicSaves (its name and version, from the User-Agent), so GarlicSaves
+# 1.59.4: names DriveBay on every request to GarlicSaves (its name and version, from the User-Agent), so GarlicSaves
 # can spot the app's traffic in its logs and stats, asked for by GarlicSaves. Not a secret and not proof of anything:
 # the app is open source. Nothing about the user or the computer.
 CLIENT_HEADER = 'X-Client'
 
 # The sign-in: GarlicSaves' device authorisation, adapted from GarlicTransfer 0.4.0 (electron/device_auth.cjs, GPL-3.0).
-DEVICE_NAME = 'Save Garage'     # what GarlicSaves calls this installation: the app's name, nothing about the computer
+DEVICE_NAME = 'DriveBay'     # what GarlicSaves calls this installation: the app's name, nothing about the computer
 SIGNIN_LIMIT = 600              # seconds a sign-in waits for the user at most (less when its code expires sooner)
 SIGNIN_EVERY = 3                # the fewest seconds between two checks, whatever interval GarlicSaves asks for
 SIGNIN_SLOWER = 5               # seconds added to the interval each time GarlicSaves asks to slow down (HTTP 429)
@@ -74,9 +74,9 @@ def valid_key(v):
 
 
 def user_agent(version):
-    """Save Garage's User-Agent for GarlicSaves: its name and version and where it comes from."""
+    """DriveBay's User-Agent for GarlicSaves: its name and version and where it comes from."""
     v = str(version or '')
-    return 'SaveGarage/%s (+%s)' % (v, PROJECT_URL) if re.fullmatch(r'[0-9A-Za-z.+-]{1,32}', v) else USER_AGENT
+    return 'SaveGarage/%s (modified: DriveBay; +%s)' % (v, PROJECT_URL) if re.fullmatch(r'[0-9A-Za-z.+-]{1,32}', v) else USER_AGENT
 
 
 _PROXY_BAD = re.compile(r'[\s\x00-\x1f\x7f]')   # what curl's -x can't hold: any whitespace (inner) or a control character
@@ -90,7 +90,7 @@ def clean_proxy(v):
     or a trailing newline, or set in an environment variable the same way). The proxy is the one free-form argument on
     the sign-in curl line built from outside config or the environment; the User-Agent (user_agent()) and the URL are
     not. Surrounding whitespace is stripped and a real proxy (with or without a scheme or user:pass@) is kept unchanged;
-    anything curl couldn't use becomes '' so Save Garage goes straight to GarlicSaves instead of handing curl a bad -x."""
+    anything curl couldn't use becomes '' so DriveBay goes straight to GarlicSaves instead of handing curl a bad -x."""
     s = str(v or '').strip()
     if not s or _PROXY_BAD.search(s):
         return ''
@@ -147,7 +147,7 @@ def curl_env():
     instead of the one it was built for and fail before sending anything (as the browser opener did in 1.51.0, see
     engine/app.py open_browser). curl gets the library path the app was started with (LD_LIBRARY_PATH_ORIG), or none.
     1.58.0 (Discord #support, a 1.57.0 sign-in still failing with curl exit 43): curl reads http_proxy, https_proxy and
-    ALL_PROXY itself when Save Garage gives it no -x. 1.57.0 cleaned the proxy it hands to -x, but a variable it had
+    ALL_PROXY itself when DriveBay gives it no -x. 1.57.0 cleaned the proxy it hands to -x, but a variable it had
     dropped as unusable (a blank or broken HTTPS_PROXY) still reached curl through its environment, and ALL_PROXY was
     never looked at: the same failure. Such a variable is now cleaned the same way (clean_proxy) in curl's environment,
     or left out when nothing in it is usable."""
@@ -199,7 +199,7 @@ def _takes_revoke_flag(curl):
 
 
 def revoke_args(curl):
-    """The arguments every curl Save Garage runs gets for the revocation check: [REVOKE_FLAG] on Windows when its curl
+    """The arguments every curl DriveBay runs gets for the revocation check: [REVOKE_FLAG] on Windows when its curl
     knows it (asked once per curl, then kept), else none. An older curl gets nothing it would refuse; when it then
     fails that way, revocation_failure() tells so and the page says what to do (tls_revocation_check)."""
     if not schannel():
@@ -222,7 +222,7 @@ def revocation_error(e):
     return isinstance(e, NetworkError) and revocation_failure(e.exit, e.stderr)
 
 
-# How every curl Save Garage runs for an answer tells its HTTP status (1.58.0, GitHub #309): from the response headers
+# How every curl DriveBay runs for an answer tells its HTTP status (1.58.0, GitHub #309): from the response headers
 # curl prints with ANSWER_ARGS (-D -, before the body when the body comes to standard output too), read by
 # parse_response(). Never -w: a Windows curl 8.8.0 (Schannel) in mainland China refused any -w at all with exit 43
 # ("-w hello" as much as "-w %{http_code}"), so every sign-in failed with signin_unreachable while the same request
@@ -410,7 +410,7 @@ def clock_refused_since(t0):
 
 
 class NotSignedIn(GarlicError):
-    """No worker key: Save Garage isn't signed in to GarlicSaves (and no development key is set)."""
+    """No worker key: DriveBay isn't signed in to GarlicSaves (and no development key is set)."""
 
     def __init__(self):
         super().__init__('not signed in to GarlicSaves')
@@ -421,7 +421,7 @@ class SignInError(GarlicError):
     request), unavailable (a 5xx), expired (the code ran out first, or GarlicSaves said so), refused (GarlicSaves turned
     the sign-in down), tls_revocation_check (Windows couldn't check GarlicSaves' certificate's revocation: curl exit 35,
     revocation_failure), bad_link (a sign-in link that isn't an http or https address), redirected (1.60.0: a 3xx, from
-    something on the network, never followed: Redirected), bad_answer (an answer Save Garage doesn't understand) or
+    something on the network, never followed: Redirected), bad_answer (an answer DriveBay doesn't understand) or
     cancelled. status: the HTTP status of the answer it stopped at, if any. Its text is these two
     only, never GarlicSaves' words, which could quote a key. detail: for unreachable, redirected and tls_revocation_check, what
     curl did (Garlic.diagnose: its exit code and scrubbed words, which curl, whether a proxy was used), for Show
@@ -579,7 +579,7 @@ class BadResult(GarlicError):
 
 class ResultRefused(BadResult):
     """FailoverGarlic's check (the caller's) turned down what a service sent back: service is 'garlic' or 'backup',
-    error is what the check raised (for a decrypt, Save Garage's damaged-copy check: app.DamagedCopy). The reason the
+    error is what the check raised (for a decrypt, DriveBay's damaged-copy check: app.DamagedCopy). The reason the
     other service is asked, in FailoverGarlic's notify."""
 
     def __init__(self, service, error):
@@ -588,13 +588,13 @@ class ResultRefused(BadResult):
 
 
 class QueueWaitOver(JobTimedOut):
-    """GitHub #253: a request waited in GarlicSaves' queue for as long as the user lets Save Garage wait (Garlic.queue_wait,
+    """GitHub #253: a request waited in GarlicSaves' queue for as long as the user lets DriveBay wait (Garlic.queue_wait,
     the queue-wait setting) and GarlicSaves still hadn't done it. A JobTimedOut, so the backup can still take the job
     (FailoverGarlic.RETRYABLE); engine/app.py ends a job with garlic_queue_cap for it. Its text is the wait only."""
 
     def __init__(self, seconds):
         self.seconds = seconds
-        super().__init__("waited %d min in GarlicSaves' queue, the most Save Garage is set to wait" % max(1, round(seconds / 60)))
+        super().__init__("waited %d min in GarlicSaves' queue, the most DriveBay is set to wait" % max(1, round(seconds / 60)))
 
 
 class QueueBusy(GarlicError):
@@ -616,7 +616,7 @@ class FreeWaitOver(QueueWaitOver):
         QueueWaitOver.__init__(self, seconds)
         what = "GarlicSaves' free queue to reopen" if why == 'closed' else "GarlicSaves' limit to pass"
         GarlicError.__init__(self, "waited %d min for %s and for Save Garage's backup service, which stayed busy, the most "
-                                   "Save Garage is set to wait" % (max(1, round(seconds / 60)), what))
+                                   "DriveBay is set to wait" % (max(1, round(seconds / 60)), what))
         self.why = why
 
 
@@ -714,7 +714,7 @@ class Redirected(NetworkError):
     """1.60.0 (Discord, "signin_bad_answer" with HTTP 303 on 1.59.5, while GarlicSaves itself answered our own requests 201
     and 400 with no redirect): something between this computer and GarlicSaves answered a request with a redirect (a 3xx
     but 304): a captive portal or Wi-Fi login page, a proxy, a VPN, an ISP or DNS filter, or a security suite's web
-    protection. Save Garage never follows one (curl runs without -L, and -q keeps a ~/.curlrc out): the worker key and the
+    protection. DriveBay never follows one (curl runs without -L, and -q keeps a ~/.curlrc out): the worker key and the
     device code must never go to another host. It is a NetworkError, because GarlicSaves never got the request, so it is
     tried again and handed to the backup like no answer at all. status: the HTTP status; where: redirect_target() of its
     Location, the host only (never its path or query)."""
@@ -726,7 +726,7 @@ class Redirected(NetworkError):
 
 
 def redirected(status):
-    """Whether an HTTP status is a redirect Save Garage won't follow (any 3xx but 304, which isn't one)."""
+    """Whether an HTTP status is a redirect DriveBay won't follow (any 3xx but 304, which isn't one)."""
     return 300 <= status <= 399 and status != 304
 
 
@@ -830,7 +830,7 @@ def retry_after(value, dates=False, now=None):
 # again after a gap that grows (Backoff), and a Retry-After it gives is waited out in full.
 class Backoff:
     """The gap before a busy service is asked again: `base` seconds, then twice that each time in a row, `cap` at most,
-    each gap stretched by a random 0 to `jitter` of itself, so thousands of waiting copies of Save Garage don't ask at
+    each gap stretched by a random 0 to `jitter` of itself, so thousands of waiting copies of DriveBay don't ask at
     the same moment. Never shorter than the gap before 1.62.0 (base), so a waiting job never ends sooner. reset() after
     a success or a free place: the next gap is `base` again. rand: a function giving a number from 0 to 1 (tests)."""
 
@@ -932,7 +932,7 @@ def _account_flag(v):
 
 def _account_time(v):
     """A date from GarlicSaves (see ACCOUNT_FIELDS) as a time.time() value; None for null or empty text; _BAD when it
-    isn't one Save Garage can read. A date with no zone is taken as UTC. Python 3.9's own ISO reader takes less than
+    isn't one DriveBay can read. A date with no zone is taken as UTC. Python 3.9's own ISO reader takes less than
     this, so the ISO form is read here."""
     if v is None:
         return None
@@ -990,7 +990,7 @@ def _account_object(ans):
 
 def account_priority(ans, now=None):
     """Whether an answer about the account (GET /api/v1/account, or the sign-in's own) says it has GarlicSaves Priority
-    now: True, False, or None when it says nothing Save Garage can read (no "supporter" and no "supporter_until", or one
+    now: True, False, or None when it says nothing DriveBay can read (no "supporter" and no "supporter_until", or one
     that can't be read). Never guessed."""
     a = _account_object(ans)
     if a is None:
@@ -1011,7 +1011,7 @@ def account_priority(ans, now=None):
 
 def account_until(ans, now=None):
     """1.59.3 (GitHub #348): when an answer says the account has Priority now (account_priority True), the time it ends
-    (its "supporter_until", a time.time() value), so Save Garage can remember it until then; None when it gives none,
+    (its "supporter_until", a time.time() value), so DriveBay can remember it until then; None when it gives none,
     or doesn't say the account has Priority."""
     a = _account_object(ans)
     if a is None or account_priority(a, now) is not True:
@@ -1023,7 +1023,7 @@ def account_until(ans, now=None):
 def parse_account(ans, now=None):
     """GET /api/v1/account's answer, read as GarlicSaves' own clients read it, leniently (see ACCOUNT_FIELDS):
     {'username', 'priority'}, priority True only while the account has GarlicSaves Priority, False when GarlicSaves says
-    it hasn't, None when the answer doesn't say in a way Save Garage can read (then nothing is said, never guessed).
+    it hasn't, None when the answer doesn't say in a way DriveBay can read (then nothing is said, never guessed).
     With Priority and an end date ("supporter_until"), 'until' too (1.59.3, account_until): nothing else is kept.
     username '' when there is none. None when the answer isn't an object with the account's name or its Priority."""
     a = _account_object(ans)
@@ -1221,7 +1221,7 @@ class Derivation:
         if why == 'network':
             return 'Key service: could not reach GarlicSaves (no keys after %d s, %s)' % (round(secs), n)
         if why == 'held':
-            return ('Key service: not asked, GarlicSaves was too busy for the last tries (Save Garage pauses its key '
+            return ('Key service: not asked, GarlicSaves was too busy for the last tries (DriveBay pauses its key '
                     'requests for %d s)' % (self.held_for or 0))
         return 'Key service: no answer after %d s (%s)' % (round(secs), n)
 
@@ -1246,9 +1246,9 @@ class Derivations:
 
 
 class Health:
-    """How GarlicSaves has been answering this installation lately, measured on Save Garage's own requests only (nothing
+    """How GarlicSaves has been answering this installation lately, measured on DriveBay's own requests only (nothing
     is sent to find out): the newest set of transfer keys and the newest decrypt, encrypt or re-sign job. For the status
-    pill, so a player can see when GarlicSaves is slow or busy, which isn't Save Garage's doing. Timings only."""
+    pill, so a player can see when GarlicSaves is slow or busy, which isn't DriveBay's doing. Timings only."""
     WINDOW = 900                # seconds an observation counts for
     KEYS_SLOW = 10              # keys that took this many seconds or more: slow (the transfer code waits 30 s for them)
     JOB_SLOW, JOB_BUSY = 60, 180    # a job that waited in GarlicSaves' queue this many seconds: slow, busy
@@ -1294,14 +1294,14 @@ class Health:
 
 
 class LimitStore:
-    """GarlicSaves' rate limit and Save Garage's pauses for it, kept in a file in the data folder (1.56.0), so a restart
+    """GarlicSaves' rate limit and DriveBay's pauses for it, kept in a file in the data folder (1.56.0), so a restart
     doesn't forget them and ask GarlicSaves again at once: on 30 Nov GarlicSaves asked for an hour (Retry-After 3600,
-    issue #49), and a restart of Save Garage asked again straight away. Each is kept as the wall-clock time it ends:
+    issue #49), and a restart of DriveBay asked again straight away. Each is kept as the wall-clock time it ends:
       limited     a rate limit GarlicSaves announced (Garlic.limited_until)
       queueBusy   the backup goes first after a long queue or an outage (Garlic.queue_busy_until)
       relayPause  the key relay asks GarlicSaves nothing after it was too busy twice in a row (OracleRelay.PAUSE)
     Read back, each is cut to at most MAX seconds from now (each one's own longest span), so a wrong clock, or one set
-    back, can never keep Save Garage from GarlicSaves for longer than GarlicSaves itself could ask. Only times are kept:
+    back, can never keep DriveBay from GarlicSaves for longer than GarlicSaves itself could ask. Only times are kept:
     nothing about the user, the sign-in or a save. A file that can't be read or written is the same as none."""
     MAX = {'limited': 3600, 'queueBusy': 600, 'relayPause': 30}     # relayPause: OracleRelay.PAUSE
 
@@ -1422,14 +1422,14 @@ class Garlic:
         # its own GarlicTransfer sends no priority field (electron/save_editor.cjs postMultipart: operation,
         # include_sce_sys or account_id, platform; electron/remote_oracle.cjs: ppr_derive; only X-Worker-Key), and its
         # docs name none. So every job here goes as GarlicTransfer's do, with this sign-in's key (and the installation
-        # ID the docs ask for); what this changes is Save Garage's own handling: a save job of a Priority account never
+        # ID the docs ask for); what this changes is DriveBay's own handling: a save job of a Priority account never
         # waits in the Save Garage line (whose red light is about GarlicSaves' free queue), and Show details says how
         # each job went out (priority_note).
         self.priority = None
         self._kept = {}                         # job_key -> the GarlicSaves job of an earlier try of it (kept_job)
         self._kept_lock = threading.Lock()
 
-    # ---- jobs kept for the next try (1.59.1, "done on GarlicSaves, failed in Save Garage"): a save job GarlicSaves took
+    # ---- jobs kept for the next try (1.59.1, "done on GarlicSaves, failed in DriveBay"): a save job GarlicSaves took
     # is remembered by what it is for (job_key: the operation, its fields, the file's fingerprint, this sign-in) until its
     # result is downloaded or it fails. A try that ends without the result (the status checks or the download got no
     # answer, the wait ran out, Cancel) leaves it kept, and the next try of the same save (Try again, the line's next
@@ -1541,7 +1541,7 @@ class Garlic:
         """The proxy the environment sets for the server's scheme, as curl picks it: https_proxy (or HTTPS_PROXY) for an
         https:// server, http_proxy for an http:// one. Before 1.56.0 an https:// server fell back to http_proxy, which
         curl itself never uses for HTTPS: with only http_proxy set (to a proxy that is off, or one that can't do HTTPS),
-        Save Garage went to the proxy while curl in a terminal went straight to GarlicSaves (GitHub #190). curl still
+        DriveBay went to the proxy while curl in a terminal went straight to GarlicSaves (GitHub #190). curl still
         honours NO_PROXY for a proxy given with -x. with_source: (proxy, the variable's name or None)."""
         scheme = 'http' if str(server).lower().startswith('http://') else 'https'
         v = clean_proxy(urllib.request.getproxies().get(scheme) or '')
@@ -2141,7 +2141,7 @@ class Garlic:
 
     # 1.59.1: a finished job's download is tried more often, and waited for longer, than a status check: GarlicSaves has
     # done the job, so giving up on the download throws away a result that is there (players saw "done" on GarlicSaves'
-    # site while Save Garage said the job failed, after curl 18, 28 or 92 or a 502 on the download).
+    # site while DriveBay said the job failed, after curl 18, 28 or 92 or a 502 on the download).
     RESULT_TRIES = 6
     RESULT_WAITS = (3, 6, 10, 15, 20)   # seconds between those tries, about a minute in all
 
@@ -2562,7 +2562,7 @@ class Garlic:
         was used and where it was set. Plain English lines, scrubbed (scrub_net): no address, host name but GarlicSaves',
         token, nor the proxy's address itself."""
         if isinstance(e, Redirected):           # 1.60.0: an answer, but not GarlicSaves': host only, outside scrub_net
-            said = 'curl exit code: 0, answer HTTP %d: a redirect, not followed (Save Garage never follows one)' % e.status
+            said = 'curl exit code: 0, answer HTTP %d: a redirect, not followed (DriveBay never follows one)' % e.status
         elif isinstance(e, NetworkError) and e.exit is not None:
             said = 'curl exit code: %d' % e.exit
         elif isinstance(e, NetworkError):
@@ -2609,7 +2609,7 @@ class Garlic:
             return self._rejected[1]
         url = self.server + '/'
         rv = ' '.join(revoke_args(self.curl))
-        stages = [('curl itself, before any option of Save Garage\'s%s' % (' but %s, which every request has' % rv if rv else ''), [], None),
+        stages = [('curl itself, before any option of DriveBay\'s%s' % (' but %s, which every request has' % rv if rv else ''), [], None),
                   ('the User-Agent (-A)', ['-A', self.user_agent], None)]
         if self.proxy:
             stages.append(('the proxy (-x; where it is set: the proxy line below)', ['-x', self.proxy], None))
@@ -2745,7 +2745,7 @@ class Garlic:
     def account(self, now=None, report=None):
         """The signed-in account (1.59.0): GET /api/v1/account with the worker key and the installation ID, as
         GarlicSaves' own GarlicTransfer asks for it. Returns parse_account()'s {'username', 'priority'}, or None for any
-        answer but a 200 Save Garage understands, or none at all. Read only: it changes nothing at GarlicSaves, and its
+        answer but a 200 DriveBay understands, or none at all. Read only: it changes nothing at GarlicSaves, and its
         answer never marks the key refused (refused()), never starts a rate limit and never counts in health: a check of
         the account isn't a job. NotSignedIn without a key. report (1.60.0), a list when given, gets account_report()'s
         line about this check, for Show details: the status, the fields there and whether Priority was found."""
@@ -3070,7 +3070,7 @@ class OracleRelay:
     # Without a fallback (or while the user keeps it off) Garlic.HEDGES, as before.
     HEDGES_WITH_FALLBACK = 1
     TICK = 0.05
-    # 1.59.1: the fallback (Save Garage's relay, one console) is not asked merely because GarlicSaves is slow (the
+    # 1.59.1: the fallback (DriveBay's relay, one console) is not asked merely because GarlicSaves is slow (the
     # KEY_HEDGE_AFTER hedge) while it was busy on a request in the last LOCAL_BUSY_FOR seconds and GarlicSaves clearly
     # works (garlic_up: its stats say workers online, free queue open). GarlicSaves' request failing, or GarlicSaves
     # giving up, still asks it at once, so the PS5's key window is kept as before.
@@ -3406,7 +3406,7 @@ class OracleRelay:
                     paused = self._paused_until
         if paused is not None:
             self._keep_pause(paused)
-            self.log('Key service: GarlicSaves was too busy for %d tries in a row, so Save Garage asks it nothing '
+            self.log('Key service: GarlicSaves was too busy for %d tries in a row, so DriveBay asks it nothing '
                      'for %d s' % (self.BUSY_IN_A_ROW, self.PAUSE))
 
 
@@ -3437,7 +3437,7 @@ def _discard(path):
             pass
 
 
-# 1.60.0: why Save Garage went back to GarlicSaves while the backup service was busy (FailoverGarlic.back_reason), the end
+# 1.60.0: why DriveBay went back to GarlicSaves while the backup service was busy (FailoverGarlic.back_reason), the end
 # of the job log's line. For a Priority account the free queue is never given as the reason (GitHub #344).
 BACK_WHY = {'kept': 'to check its job from before (no new job)',
             'open': 'which is taking jobs again',
@@ -3500,7 +3500,7 @@ class FailoverGarlic:
     RETRYABLE = (RateLimited, Unavailable, NetworkError, JobTimedOut, BadResult, ResultPending)
     # a job GarlicSaves' worker ran and failed in a way that is about its own console, not the save: tried once on the
     # fallback (another console) too. 'Cannot finalize the populated CoW image' is the encrypt worker's last step (the
-    # kernel's CoW conversion of the filled image); what Save Garage sends is checked for it first (encsave.check_cow,
+    # kernel's CoW conversion of the filled image); what DriveBay sends is checked for it first (encsave.check_cow,
     # and from 1.57.0 a data region the worker can't finish, which failed the same on every console: cow_unaligned).
     # When the fallback fails as well, GarlicSaves' own error is the one raised, so the page names it (enc_cow_failed).
     WORKER_FAILED = ('populated CoW image',)
@@ -3845,7 +3845,7 @@ class FailoverGarlic:
 
     # 1.63.0 (priobackup-162): the "GarlicSaves is only busy, slow, rate-limited or not answering" errors, where an
     # account with Priority keeps to GarlicSaves (it waits the busy queue out within the player's wait) and never takes
-    # a place on Save Garage's one thin backup service, so that free pool is kept for players without Priority. Every
+    # a place on DriveBay's one thin backup service, so that free pool is kept for players without Priority. Every
     # OTHER failover case (a job GarlicSaves' worker couldn't finish, WORKER_FAILED; a key it refused, keydis-161; a bad
     # or damaged result, BadResult/ResultRefused) is a failure waiting on GarlicSaves can't clear but the backup (another
     # console, its own key) still can, so those go to the backup for a Priority account too, as before.
@@ -4354,7 +4354,7 @@ class FailoverGarlic:
                         "%s, %s" % (first, op, until, every)))
                 names = self._fallback_names()
                 if len(names) > 1:
-                    # 1.68.0 (velofreewait-168): the fallback is an ordered chain (Velocity, then the Save Garage
+                    # 1.68.0 (velofreewait-168): the fallback is an ordered chain (Velocity, then the DriveBay
                     # backup), so a free account's free wait says it moves through them in turn and cycles back, rather
                     # than only ever naming the backup service
                     self._tell(op, 'wait', FreeWait(
@@ -4364,7 +4364,7 @@ class FailoverGarlic:
                         "used" % (wait_words(why, fq), op, self._name_list(names), until, every)))
                 else:
                     self._tell(op, 'wait', FreeWait(
-                        "%s and Save Garage's backup service is busy too, so this %s keeps waiting and Save Garage tries both "
+                        "%s and Save Garage's backup service is busy too, so this %s keeps waiting and DriveBay tries both "
                         "%s: GarlicSaves again once its limit is over and its free queue is open, the backup service %s; "
                         "the first good result is used" % (wait_words(why, fq), op, until, every)))
             else:
@@ -4383,7 +4383,7 @@ class FailoverGarlic:
         def go_back(why):
             race['backs'] += 1
             race['back_why'] = why
-            text = "Save Garage's backup service is busy, so Save Garage went back to GarlicSaves, " + BACK_WHY[why]
+            text = "Save Garage's backup service is busy, so DriveBay went back to GarlicSaves, " + BACK_WHY[why]
             self._tell(op, 'back', QueueBusy(text))
             start_primary()
 
@@ -4546,7 +4546,7 @@ class FailoverGarlic:
                     if now >= deadline and wait['why'] == 'worker':
                         # the queue-wait setting is used up: GarlicSaves' own error names the trouble (enc_cow_failed)
                         self._tell(op, 'waitover', FreeWait(
-                            "waited %d min for Save Garage's backup service, which stayed busy, the most Save Garage is "
+                            "waited %d min for Save Garage's backup service, which stayed busy, the most DriveBay is "
                             "set to wait" % max(1, round(limit / 60))))
                         raise failure(primary)
                     if now >= deadline and not (p_on and st in ('queued', 'pending', 'running')):
@@ -4562,7 +4562,7 @@ class FailoverGarlic:
                         primary.parked = True
                         primary.stop.set()
                         self._tell(op, 'park', FreeWait(
-                            "GarlicSaves' free queue is closed, so Save Garage stops asking it until its stats say it is "
+                            "GarlicSaves' free queue is closed, so DriveBay stops asking it until its stats say it is "
                             "open or due to reopen (or %d min have passed)" % max(1, round(self.CLOSED_EVERY / 60))))
                     if now < deadline:
                         # a Priority account only ever waits for the backup after a worker failure it can't clear
