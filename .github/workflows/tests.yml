@@ -34,7 +34,7 @@ jobs:
         with:
           python-version: '3.12'
       - name: What the tests need
-        run: python3 -m pip install --disable-pip-version-check -q -r requirements.txt pytest Pillow fonttools brotli
+        run: python3 -m pip install --disable-pip-version-check -q -r requirements.txt pytest numpy Pillow fonttools brotli
       - name: node --check ui/app.js
         run: node --version && node --check ui/app.js
       - name: python3 -m pytest tests -q
