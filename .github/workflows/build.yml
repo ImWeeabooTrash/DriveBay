@@ -1,0 +1,38 @@
+# Builds DriveBay.exe on a clean Windows PC at GitHub, tries it there like a new user would (build/selftest.py), and puts it on the
+# release page. Starts by itself when a new version is tagged.
+name: Build DriveBay
+
+on:
+  push:
+    tags: ['*']
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: windows-latest
+    timeout-minutes: 30
+    permissions:
+      contents: write          # to make the release page
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683  # v4.2.2
+      - name: Build it the way a double-click on BUILD.cmd does
+        shell: cmd
+        env:
+          DRIVEBAY_NO_PAUSE: '1'
+        run: call BUILD.cmd
+      - name: Try the finished file like a new user
+        shell: cmd
+        run: build\work\python\python.exe -B build\selftest.py dist\DriveBay.exe
+      - name: Put it on the release page
+        if: github.ref_type == 'tag'
+        shell: pwsh
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          $lines = Get-Content build/release-notes.md -Encoding utf8
+          $title = $lines[0].TrimStart('# ')
+          $lines | Select-Object -Skip 2 | Set-Content notes.md -Encoding utf8
+          gh release create $env:GITHUB_REF_NAME dist/DriveBay.exe dist/SHA256SUMS.txt --verify-tag --title $title --notes-file notes.md
